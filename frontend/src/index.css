@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface text-text-primary;
+    min-height: 100vh;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-surface-4 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-text-muted; }
+
+  /* Selection */
+  ::selection { background: rgba(47, 129, 247, 0.3); color: inherit; }
+
+  /* Focus ring */
+  *:focus-visible {
+    outline: 2px solid #2f81f7;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* Glass card */
+  .glass {
+    @apply bg-surface-1 border border-surface-4 rounded-xl shadow-card;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent to-blue-400 bg-clip-text text-transparent;
+  }
+
+  /* Animated progress bar fill */
+  .progress-fill {
+    transition: width 0.5s ease-out;
+  }
+
+  /* Code / mono text */
+  .mono { font-family: "JetBrains Mono", "Fira Code", monospace; }
+}
+
+/* Thin top border accent on cards */
+.card-accent-top {
+  border-top: 1px solid #2f81f7;
+}
+.card-accent-gold {
+  border-top: 1px solid #d4a843;
+}
